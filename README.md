@@ -3,6 +3,12 @@
 Spotifyで曲を聴きながら読書をしていませんか？どうせPCを使っているなら、画面がもったいないですよね？
 これはそんな方におすすめのTUIです！このTUIは現在流れている音楽の情報と、ストップウォッチが表示されます。
 
+## 対応プラットフォーム
+
+- Windows 10/11
+- Linux (Ubuntu, Fedora, Arch など)
+- macOS
+
 ## 機能
 
 - 現在再生中の曲名、アーティスト、アルバム名を表示
@@ -77,14 +83,19 @@ Spotifyで曲を聴きながら読書をしていませんか？どうせPCを�
 認証情報とトークンは以下の場所に自動的に保存されます:
 
 - Windows: `%APPDATA%\calm_reading\`
-  - `credentials.json` - 認証情報
-  - `token_*.json` - 各認証情報ごとのトークン
-  - `spotify_token.json` - Spotify ライブラリのキャッシュ
+- Linux: `~/.config/calm_reading/`
+- macOS: `~/Library/Application Support/calm_reading/`
+
+保存されるファイル:
+- `credentials.json` - 認証情報
+- `token_*.json` - 各認証情報ごとのトークン
+- `spotify_token.json` - Spotify ライブラリのキャッシュ
 
 ## 開発者向け
 
 ### ビルド
 
+**Windows (PowerShell):**
 ```powershell
 # デバッグビルド
 cargo build
@@ -94,6 +105,17 @@ cargo build --release
 ```
 
 リリースビルドの実行ファイルは `target\release\calm_reading.exe` に生成されます。
+
+**Linux / macOS:**
+```bash
+# デバッグビルド
+cargo build
+
+# リリースビルド（配布用）
+cargo build --release
+```
+
+リリースビルドの実行ファイルは `target/release/calm_reading` に生成されます。
 
 ### 依存関係
 
@@ -105,3 +127,5 @@ cargo build --release
 - anyhow - エラーハンドリング
 - serde / serde_json - 認証情報とトークンのシリアライズ
 - chrono - 時間操作
+- webbrowser - クロスプラットフォームブラウザ起動
+- dirs - プラットフォーム固有のディレクトリ取得

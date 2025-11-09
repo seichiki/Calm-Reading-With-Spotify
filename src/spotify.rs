@@ -159,11 +159,10 @@ async fn start_auth_flow(spotify: &AuthCodeSpotify) -> Result<()> {
     println!("\n以下のURLをブラウザで開いてください:");
     println!("{}\n", auth_url);
     
-    #[cfg(target_os = "windows")]
-    {
-        let _ = std::process::Command::new("cmd")
-            .args(&["/C", "start", &auth_url])
-            .spawn();
+    // クロスプラットフォーム対応のブラウザ起動
+    if let Err(e) = webbrowser::open(&auth_url) {
+        eprintln!("ブラウザの起動に失敗しました: {}", e);
+        eprintln!("手動で上記のURLを開いてください。");
     }
     
     Ok(())
